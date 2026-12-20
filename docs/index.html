@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="site.css">
   <script defer src="rings.js"></script>
   <script defer src="overview.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="experiments.js"></script>
 </head>
 <body>
   <main>
@@ -99,8 +101,63 @@
       <p>
         We further introduce the <strong>Human-to-Robot In-Context Transfer Benchmark (HIT-Bench)</strong>, unifying simulation and real-world evaluation with shared tasks, corresponding objects, and source human demonstrations. Seen and unseen task evaluations jointly assess task generalization and skill transfer across visual and embodiment differences. Experiments show absolute success-rate gains over the strongest baseline of <strong>21.3% in simulation</strong> and <strong>30.6% in the real world</strong> on tasks unseen during training.
       </p>
-      <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </section>
+
+    <section class="gallery" id="dataset" aria-labelledby="dataset-title" aria-roledescription="carousel">
+      <h2 id="dataset-title">Dataset</h2>
+      <p class="gallery-intro">Each column pairs a human demonstration with two robot videos aligned by task progress.<br>
+        The last row shows RoboSplat renderings used for real-world training.</p>
+
+      <div class="gallery-window">
+        <div class="gallery-track" role="group" aria-label="Choose a task"></div>
+        <button class="gallery-arrow previous" type="button" aria-label="Previous task">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="gallery-arrow next" type="button" aria-label="Next task">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="gallery-controls">
+        <button type="button" class="gallery-toggle" aria-label="Pause gallery">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+            <path class="play" d="M4 2l10 6-10 6z"/>
+          </svg>
+        </button>
+        <div class="gallery-steps" role="group" aria-label="Jump to task"></div>
+        <span class="gallery-count"></span>
+      </div>
+      <p class="gallery-status" role="status"></p>
+      <noscript>Enable JavaScript to view the eight matched video examples.</noscript>
+    </section>
+
+    <section id="simulation" class="experiments" aria-labelledby="sim-title">
+      <h2 id="sim-title">Simulation Experiments</h2>
+      <div class="experiment-row" data-set="sim_video/seen"><h3>Seen</h3></div>
+      <div class="experiment-row" data-set="sim_video/unseen"><h3>Unseen</h3></div>
+    </section>
+
+    <section id="real-world" class="experiments" aria-labelledby="real-title">
+      <h2 id="real-title">Real-World Experiments</h2>
+      <div class="experiment-row" data-set="real_video/seen"><h3>Seen</h3></div>
+      <div class="experiment-row" data-set="real_video/unseen"><h3>Unseen</h3></div>
+    </section>
+
+    <section id="robustness" class="experiments" aria-labelledby="robust-title">
+      <h2 id="robust-title">Robustness Experiments</h2>
+      <div class="experiment-row" data-set="lighting"><h3>Lighting</h3></div>
+      <div class="experiment-row" data-set="background"><h3>Background generalization</h3></div>
+    </section>
+
+    <dialog class="experiment-player" aria-labelledby="clip-title">
+      <form method="dialog">
+        <h3 id="clip-title"></h3>
+        <button aria-label="Close video" autofocus>×</button>
+      </form>
+      <video controls playsinline muted preload="none"></video>
+    </dialog>
+    <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </main>
 </body>
 </html>
