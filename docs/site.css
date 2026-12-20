@@ -1,0 +1,199 @@
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/manrope.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("assets/fonts/source-serif-italic.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Manrope, system-ui, sans-serif;
+  color: #0e2646;
+  background: #f3f8ff;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #1459b5; }
+a:hover { text-decoration: underline; text-underline-offset: .24em; }
+:focus-visible { outline: 3px solid #155fcc; outline-offset: 4px; }
+
+/* Only the cover has a gradient and animated photos. */
+.hero {
+  --d: min(98vw, max(580px, 100svh), 1280px);
+  --cy: 50%;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(580px, 100vh);
+  min-height: max(580px, 100svh);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% var(--cy), #f4faff calc(var(--d)*.14), #ecf6ff calc(var(--d)*.29), transparent calc(var(--d)*.48)),
+    radial-gradient(ellipse at 9% 0%, #b5e1ff, transparent 66%),
+    radial-gradient(ellipse at 100% 98%, #c3d3ff, transparent 59%), #e2efff;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+.tile, .photo, .photo img { position: absolute; inset: 0; }
+.tile, .photo { will-change: transform; }
+.tile { overflow: hidden; opacity: .78; filter: saturate(.8); }
+.tile.outer { filter: saturate(.64); }
+.tile.under { filter: saturate(.5); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo img + img { opacity: 0; }
+
+.cover { position: relative; width: calc(var(--d)*.691); }
+.brand {
+  width: fit-content;
+  margin: auto;
+  padding-right: .033em;
+  font-size: calc(var(--d)*.102);
+  font-weight: 800;
+  letter-spacing: -.033em;
+  line-height: 1;
+  color: #0d428e;
+  background: linear-gradient(115deg, #0c367c 8%, #1e6dec 87%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h1 {
+  margin: .58em auto .95em;
+  font-size: calc(var(--d)*.0388);
+  line-height: 1.16;
+  letter-spacing: -.026em;
+  font-weight: 650;
+}
+h1 span { display: block; white-space: nowrap; }
+h1 em {
+  font: italic 535 1.065em/1 "Source Serif", Georgia, serif;
+  letter-spacing: -.025em;
+  font-variation-settings: "opsz" 42;
+  color: #155fcc;
+}
+.names {
+  color: #233e61;
+  font-size: clamp(11.45px, calc(var(--d)*.0197), 23px);
+  line-height: 1.75;
+  font-weight: 590;
+}
+.names > div, .institutes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 1em;
+}
+.names span { white-space: nowrap; }
+sup { font-size: .55em; line-height: 0; font-weight: 650; color: #155fcc; margin-left: .17em; }
+.institutes {
+  font-size: clamp(11px, calc(var(--d)*.0168), 19px);
+  color: #445d79;
+  font-weight: 540;
+  margin-top: 1.2em;
+  gap: .25em 1.5em;
+}
+.institutes sup { margin: 0 .27em 0 0; font-size: .65em; }
+.correspond {
+  margin: .48em 0 0;
+  font-size: clamp(10px, calc(var(--d)*.014), 16px);
+  color: #445d79;
+  font-weight: 510;
+}
+
+.jump, .back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  text-decoration: none;
+  min-height: 40px;
+  font-size: clamp(13px, calc(var(--d)*.016), 17px);
+  font-weight: 680;
+}
+.jump { position: absolute; left: 50%; top: calc(100% + var(--d)*.019); transform: translateX(-50%); }
+.jump span, .back span { font: 1.24em/1 system-ui, sans-serif; }
+.motion {
+  position: absolute;
+  bottom: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffffb3;
+  border-radius: 50%;
+  background: #f4faffb8;
+  color: #194475;
+  cursor: pointer;
+}
+.motion svg { display: block; margin: auto; }
+.motion:hover { background: #fff; }
+.motion:not(.paused) .play, .motion.paused .pause { display: none; }
+
+.abstract {
+  width: min(100% - 48px, 824px);
+  margin-inline: auto;
+  padding: clamp(56px, 7vw, 92px) 0 clamp(36px, 6vw, 80px);
+  color: #243e5c;
+  font-size: clamp(16px, 1.42vw, 18px);
+  line-height: 1.82;
+  font-weight: 480;
+}
+h2 {
+  text-align: center;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: #103c79;
+  margin: 0 0 .86em;
+}
+.abstract p { margin: 0 0 1.16em; text-wrap: pretty; }
+.abstract strong { color: #104b99; font-weight: 750; }
+.back { margin: 2em auto 0; display: flex; width: fit-content; font-size: 14px; }
+
+@media (max-width: 615px) {
+  .hero {
+    --d: min(98vw, max(192px, 100svh - 348px), 490px);
+    min-height: max(490px, 100svh);
+    padding: 14px 0 16px;
+  }
+  .orbit {
+    mask-image: linear-gradient(to bottom, #000 calc(var(--cy) + var(--d)*.495), #0004 calc(var(--cy) + var(--d)*.56), #0006 100%);
+  }
+  .cover { width: 96%; display: flex; flex-direction: column; align-items: center; }
+  .brand { font-size: calc(var(--d)*.205); height: var(--d); display: grid; place-items: center; }
+  h1 { font-size: clamp(18px, min(5.85vw, 3.35svh), 29px); margin: .9em auto .88em; }
+  .names { font-size: clamp(13px, 3.5vw, 16px); line-height: 1.64; }
+  .names > div { display: grid; grid-template-columns: 1fr 1fr; width: min(90vw, 23em); }
+  .institutes { font-size: clamp(11.5px, 3vw, 14px); margin-top: 1em; gap: .32em .95em; }
+  .correspond { font-size: 11px; }
+  .jump { position: static; transform: none; margin-top: 10px; }
+  .abstract { line-height: 1.72; }
+}
+@media (max-width: 395px) { .institutes { display: grid; } }
+@media (max-width: 365px) { h1 { font-size: 5.8vw; } }
+@media (max-width: 615px) and (max-height: 670px) {
+  .hero { padding: 9px 0 12px; }
+  h1 { margin: .5em auto .62em; }
+  .names { line-height: 1.45; }
+  .institutes { margin-top: .64em; }
+  .jump { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (forced-colors: active) { .brand { -webkit-text-fill-color: CanvasText; background: none; } }

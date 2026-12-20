@@ -1,0 +1,6 @@
+# Local paper and raw experiment media. The website is self-contained in docs/.
+/main.pdf
+/ablation_experiment/
+/real_video/
+/sim_video/
+.DS_Store

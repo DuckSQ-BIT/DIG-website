@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e2efff">
+  <title>DIG · Learning to Dynamically Ground Human Demonstrations for In-Context Robot Learning</title>
+  <meta name="description" content="Dynamic In-Context Grounding (DIG) guides a robot through a task by matching its progress to the relevant moments in a single human demonstration video.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="rings.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero" id="top">
+      <div class="orbit" aria-hidden="true" inert></div>
+      <div class="cover">
+        <div class="brand">DIG</div>
+        <h1>
+          <span>Learning to <em>Dynamically Ground</em></span>
+          <span>Human Demonstrations</span>
+          <span>for In-Context Robot Learning</span>
+        </h1>
+        <div class="names">
+          <div>
+            <span>Qi Shao<sup>1</sup></span>
+            <span>Guangyan Chen<sup>1</sup></span>
+            <span>Pengyu Shen<sup>1</sup></span>
+            <span>Zichen Zhou<sup>1</sup></span>
+          </div>
+          <div>
+            <span>Xiaofan Li<sup>2</sup></span>
+            <span>Mingyu Zhang<sup>1</sup></span>
+            <span>Yi Yang<sup>1,†</sup></span>
+            <span>Yufeng Yue<sup>1,†</sup></span>
+          </div>
+        </div>
+        <div class="institutes">
+          <span><sup>1</sup>Beijing Institute of Technology</span>
+          <span><sup>2</sup>Zhejiang University</span>
+        </div>
+        <p class="correspond">† Corresponding authors</p>
+        <a class="jump" href="#abstract">Abstract <span aria-hidden="true">↓</span></a>
+      </div>
+      <button class="motion" type="button" hidden aria-label="Pause animation">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+          <path class="play" d="M4 2l10 6-10 6z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section id="abstract" class="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>
+        Enabling robots to acquire new skills without extensive task-specific data collection and retraining is a central goal of general-purpose robotic manipulation. In-context robot learning from a single human video offers a promising approach, but inadequate human–robot correspondences and redundant demonstration context limit its effectiveness.
+      </p>
+      <p>
+        To address these challenges, we propose <strong>Dynamic In-Context Grounding (DIG)</strong>, a framework that grounds human demonstrations in robot execution. Our data generation pipeline integrates motion retargeting, reference-based progress alignment, and 4D Gaussian scene rendering to generate visually diverse human–robot demonstrations with task and progress correspondences. From self-collected 6,388 human videos, the pipeline generates 191,621 paired demonstrations that provide consistent supervision across visual variations to support robust in-context robot learning.
+      </p>
+      <p>
+        Building on this dataset, DIG learns to predict reference positions corresponding to subsequent robot states. These predictions dynamically update a local demonstration window, providing stage-relevant context for action generation as execution progresses.
+      </p>
+      <p>
+        We further introduce the <strong>Human-to-Robot In-Context Transfer Benchmark (HIT-Bench)</strong>, unifying simulation and real-world evaluation with shared tasks, corresponding objects, and source human demonstrations. Seen and unseen task evaluations jointly assess task generalization and skill transfer across visual and embodiment differences. Experiments show absolute success-rate gains over the strongest baseline of <strong>21.3% in simulation</strong> and <strong>30.6% in the real world</strong> on tasks unseen during training.
+      </p>
+      <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+</body>
+</html>
