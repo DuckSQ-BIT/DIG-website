@@ -9,6 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
   <script defer src="rings.js"></script>
+  <script defer src="overview.js"></script>
 </head>
 <body>
   <main>
@@ -40,7 +41,18 @@
           <span><sup>2</sup>Zhejiang University</span>
         </div>
         <p class="correspond">† Corresponding authors</p>
-        <a class="jump" href="#abstract">Abstract <span aria-hidden="true">↓</span></a>
+        <nav class="resources" aria-label="Project resources">
+          <a href="https://github.com/DuckSQ-BIT/DIG" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/mark-github.svg" width="16" height="16" alt="">Code
+          </a>
+          <a href="https://huggingface.co/datasets/Duck2151/HIT-Data" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/database.svg" width="16" height="16" alt="">HIT-Data
+          </a>
+          <a href="https://huggingface.co/Duck2151/DIG-Model" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/package.svg" width="16" height="16" alt="">Checkpoints
+          </a>
+        </nav>
+        <a class="jump" href="#overview">Overview <span aria-hidden="true">↓</span></a>
       </div>
       <button class="motion" type="button" hidden aria-label="Pause animation">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -49,6 +61,29 @@
         </svg>
       </button>
     </header>
+
+    <section id="overview" class="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <a class="figure" href="assets/overview.svg" target="_blank" rel="noopener" aria-label="Enlarge the DIG overview figure">
+        <img src="assets/overview.svg" width="1138" height="289"
+             alt="Human demonstrations are paired with robot episodes in simulation and the real world. DIG tracks progress in the demonstration to predict actions. HIT-Bench compares success rates on seen and unseen tasks.">
+        <span class="expand">
+          <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5M5.5 8h5M8 5.5v5"/>
+          </svg>
+          Enlarge figure
+        </span>
+      </a>
+      <dialog class="viewer" aria-label="DIG overview">
+        <form method="dialog">
+          <span>Overview</span>
+          <button type="button" aria-label="Zoom out" class="zoom-out">−</button>
+          <button type="button" aria-label="Zoom in" class="zoom-in">+</button>
+          <button aria-label="Close enlarged figure" autofocus>×</button>
+        </form>
+        <div class="pan" tabindex="0" role="region" aria-label="Enlarged figure. Scroll to see all three panels."></div>
+      </dialog>
+    </section>
 
     <section id="abstract" class="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
